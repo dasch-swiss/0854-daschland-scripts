@@ -6,7 +6,7 @@
         "sdh": "https://ontome.net/ns/sdhss/",
         "crm": "http://www.cidoc-crm.org/cidoc-crm/"
     },
-    "$schema": "https://raw.githubusercontent.com/dasch-swiss/dsp-tools/main/src/dsp_tools/resources/schema/project.json",
+    "$schema": "https://raw.githubusercontent.com/dasch-swiss/dsp-tools/main/packages/dsp-tools/src/dsp_tools/resources/schema/project.json",
     "project": {
         "shortcode": "0854",
         "shortname": "daschland",
@@ -2537,6 +2537,12 @@
                         "labels": {
                             "de": "Dateibeschreibung",
                             "en": "File Description",
+                            "fr": "Description du fichier",
+                            "it": "Descrizione del file"
+                        },
+                        "comments": {
+                            "de": "Beschreibung der Datei",
+                            "en": "Description of the file",
                             "fr": "Description du fichier",
                             "it": "Descrizione del file"
                         },
