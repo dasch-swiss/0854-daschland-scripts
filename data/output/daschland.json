@@ -2541,10 +2541,10 @@
                             "it": "Descrizione del file"
                         },
                         "comments": {
-                            "de": "Beschreibung der Datei",
-                            "en": "Description of the file",
-                            "fr": "Description du fichier",
-                            "it": "Descrizione del file"
+                            "de": "Beschreibung des Inhalts der Datei, z. B. was sie enthält und wie sie entstanden ist.",
+                            "en": "Description of the content of the file, e.g. what it contains and how it was produced.",
+                            "fr": "Description du contenu du fichier, p. ex. ce qu'il contient et comment il a été produit.",
+                            "it": "Descrizione del contenuto del file, ad es. cosa contiene e come è stato prodotto."
                         },
                         "gui_element": "Richtext"
                     },
@@ -2562,10 +2562,10 @@
                             "it": "Nome del file"
                         },
                         "comments": {
-                            "de": "Name der Originaldatei",
-                            "en": "Name of the original file",
-                            "fr": "Nom du fichier original",
-                            "it": "Nome del file originale"
+                            "de": "Name der Datei, wie sie ursprünglich geliefert wurde, einschliesslich Dateiendung (z. B. «import_script.py»).",
+                            "en": "Name of the file as originally delivered, including its extension (e.g. 'import_script.py').",
+                            "fr": "Nom du fichier tel qu'il a été livré à l'origine, extension comprise (p. ex. « import_script.py »).",
+                            "it": "Nome del file così come è stato consegnato originariamente, compresa l'estensione (ad es. «import_script.py»)."
                         },
                         "gui_element": "SimpleText"
                     },
@@ -2583,10 +2583,10 @@
                             "it": "Dimensioni del file (Mb)"
                         },
                         "comments": {
-                            "de": "Dateigröße in MB",
-                            "en": "Size of the file in Mb",
-                            "fr": "Taille du fichier en Mo",
-                            "it": "Dimensione del file in Mb"
+                            "de": "Grösse der Datei in Megabyte (MB).",
+                            "en": "Size of the file in megabytes (MB).",
+                            "fr": "Taille du fichier en mégaoctets (Mo).",
+                            "it": "Dimensione del file in megabyte (MB)."
                         },
                         "gui_element": "SimpleText"
                     },
@@ -2605,10 +2605,10 @@
                             "it": "ID"
                         },
                         "comments": {
-                            "de": "Eindeutige Kennung",
-                            "en": "Unique identifier",
-                            "fr": "Identifiant unique",
-                            "it": "Identificatore univoco"
+                            "de": "Eindeutige Kennung der Ressource innerhalb des Projekts.",
+                            "en": "Unique identifier of the resource within the project.",
+                            "fr": "Identifiant unique de la ressource au sein du projet.",
+                            "it": "Identificatore univoco della risorsa all'interno del progetto."
                         },
                         "gui_element": "SimpleText"
                     },
@@ -2626,10 +2626,10 @@
                             "it": "Timestamp (file)"
                         },
                         "comments": {
-                            "de": "Zeitstempel",
-                            "en": "Time stamp",
-                            "fr": "Horodatage",
-                            "it": "Data e ora"
+                            "de": "Datum und Uhrzeit der Erstellung der Datei (Zeitstempel).",
+                            "en": "Date and time at which the file was created (time stamp).",
+                            "fr": "Date et heure de création du fichier (horodatage).",
+                            "it": "Data e ora di creazione del file (marca temporale)."
                         },
                         "gui_element": "TimeStamp"
                     },
@@ -2647,10 +2647,10 @@
                             "it": "Seqnum"
                         },
                         "comments": {
-                            "de": "Sequenznummer für zusammengesetzte Objekte",
-                            "en": "Sequence number used for compound object",
-                            "fr": "Numéro de séquence utilisé pour l'objet composé",
-                            "it": "Numero di sequenza utilizzato per oggetti composti"
+                            "de": "Position eines Teils (z. B. einer Seite oder eines Bildes) innerhalb eines aus mehreren Teilen bestehenden Objekts.",
+                            "en": "Position of a part (e.g. a page or an image) within a compound object made of several parts.",
+                            "fr": "Position d'une partie (p. ex. une page ou une image) au sein d'un objet composé de plusieurs parties.",
+                            "it": "Posizione di una parte (ad es. una pagina o un'immagine) all'interno di un oggetto composto da più parti."
                         },
                         "gui_element": "SimpleText"
                     }
@@ -2670,10 +2670,10 @@
                             "it": "Progetto - Archivi"
                         },
                         "comments": {
-                            "de": "Zip-Ordner mit den Importskripten und anderen Dateien aus dem Projekt, die nicht anderweitig archiviert werden können",
-                            "en": "Zipped folder containing the import scripts and other files from the project that cannot be archived otherwise",
-                            "fr": "Dossier compressé contenant les scripts d'importation et d'autres fichiers du projet qui ne peuvent être archivés autrement.",
-                            "it": "Cartella compressa contenente gli script di importazione e altri file del progetto che non possono essere archiviati in altro modo"
+                            "de": "Komprimiertes Archiv (z. B. ZIP) mit den Importskripten und weiteren Projektdateien, die nicht in anderer Form archiviert werden können.",
+                            "en": "Compressed archive (e.g. ZIP) containing the import scripts and other project files that cannot be archived in another form.",
+                            "fr": "Archive compressée (p. ex. ZIP) contenant les scripts d'importation et d'autres fichiers du projet qui ne peuvent pas être archivés sous une autre forme.",
+                            "it": "Archivio compresso (ad es. ZIP) contenente gli script di importazione e altri file del progetto che non possono essere archiviati in altra forma."
                         },
                         "cardinalities": [
                             {
@@ -2717,10 +2717,10 @@
                             "it": "Progetto - Materiale"
                         },
                         "comments": {
-                            "de": "XML- und CSV-Dateien, die für die Erstellung des Projekts verwendet werden. Jede CSV-Datei entspricht einer Klasse und enthält alle Instanzen dieser Klasse sowie alle ihre Eigenschaftswerte. Die XML-Datei wurde für den XML-Upload des Projekts verwendet.",
-                            "en": "XML and CSV files used for the creation of the project. Each CSV file corresponds to one class and contains all of that class's instances, along with all of its property values. The XML file is the one used for the xml upload of the project.",
-                            "fr": "Fichiers XML et CSV utilisés pour la création du projet. Chaque fichier CSV correspond à une classe et contient toutes les instances de cette classe, ainsi que toutes les valeurs de ses propriétés. Le fichier XML est celui utilisé pour la mise en ligne du projet.",
-                            "it": "File XML e CSV utilizzati per la creazione del progetto. Ogni file CSV corrisponde a una classe e contiene tutte le istanze di quella classe, insieme a tutti i valori delle sue proprietà. Il file XML è quello utilizzato per il caricamento xml del progetto."
+                            "de": "XML- oder CSV-Datei, die zur Erstellung der Projektdaten verwendet wurde: Jede CSV-Datei entspricht einer Klasse und enthält alle ihre Ressourcen mit ihren Eigenschaftswerten; die XML-Datei ist diejenige, mit der die Daten in DSP hochgeladen wurden.",
+                            "en": "XML or CSV file used to create the data of the project: each CSV file corresponds to one class and contains all its resources with their property values; the XML file is the one used to upload the data into DSP.",
+                            "fr": "Fichier XML ou CSV utilisé pour créer les données du projet : chaque fichier CSV correspond à une classe et contient toutes ses ressources avec les valeurs de leurs propriétés ; le fichier XML est celui qui a servi à importer les données dans DSP.",
+                            "it": "File XML o CSV utilizzato per creare i dati del progetto: ogni file CSV corrisponde a una classe e contiene tutte le sue risorse con i valori delle loro proprietà; il file XML è quello utilizzato per caricare i dati in DSP."
                         },
                         "cardinalities": [
                             {
@@ -2764,10 +2764,10 @@
                             "it": "Progetto - Documentazione"
                         },
                         "comments": {
-                            "de": "Dokumentation über das Projekt selbst und die Datenbank sowie Suchanleitung",
-                            "en": "Documentation about the project itself and the database as well as search guide",
-                            "fr": "Documentation sur le projet lui-même et la base de données, ainsi qu'un guide de recherche",
-                            "it": "Documentazione relativa al progetto stesso e al database, nonché guida alla ricerca"
+                            "de": "Dokument, das das Projekt und seine Datenbank beschreibt, z. B. Projektbeschreibung, Dokumentation des Datenmodells oder Suchanleitung.",
+                            "en": "Document describing the project and its database, e.g. project description, documentation of the data model or search guide.",
+                            "fr": "Document décrivant le projet et sa base de données, p. ex. description du projet, documentation du modèle de données ou guide de recherche.",
+                            "it": "Documento che descrive il progetto e il suo database, ad es. descrizione del progetto, documentazione del modello di dati o guida alla ricerca."
                         },
                         "cardinalities": [
                             {
