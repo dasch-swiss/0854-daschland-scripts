@@ -191,29 +191,22 @@ Because a re-upload erases the project and assigns it a **new URL**, the workflo
 
 #### DSP Playground on Demo
 
-The DSP Playground (`0802`, shortname `playground`) on demo holds the same data as Alice in DaSCHland.
-Users can change its data freely.
+The DSP Playground (`0802`) on the demo server holds the same data as Alice in DaSCHland.
+Everybody can change its data freely.
+When you want to bring it back to a clean state, reset it.
 
-**How it works:** the workflow (`.github/workflows/recreate-playground-on-demo.yml`)
-runs only when you start it by hand from the Actions tab ("Run workflow").
-It does these steps:
+**Reset the playground:**
 
-1. It derives `playground.json` and `data_playground.xml` from the Alice files in `data/output/`
-   (`uv run python -m src.demo_upload derive-playground --out-dir <dir>`).
-   Only the shortcode, shortname, longname, description, and project admin account change.
-2. It erases `0802` from demo.
-3. It creates the project and uploads the data again.
-4. It writes the new project URL into the run summary.
+1. Open the [Actions tab](https://github.com/dasch-swiss/0854-daschland-scripts/actions/workflows/recreate-playground-on-demo.yml)
+   and select "Recreate Playground on Demo".
+2. Click "Run workflow" on the `main` branch.
+3. When the run is complete, open the new project URL in the run summary.
 
-The workflow has no schedule, no change detection, and no portal-link pull request.
+**What to expect:**
 
-**User accounts used:**
-- Project erase & creation: `dasch@dasch.swiss` (SystemAdmin account)
-- Data upload: `playground@admin.dasch.swiss` (project admin account, username `playgroundAdmin`)
-
-`create` sets `DSP_USER_PASSWORD` only on a user account that it creates.
-An erase does not delete user accounts, so `create` reuses an existing `playground@admin.dasch.swiss`.
-Thus that account on demo must have the username `playgroundAdmin` and the password `DSP_USER_PASSWORD`.
-Otherwise, the upload fails after the erase, and the playground stays empty.
-
-**Required GitHub secrets:** `DSP_USER_PASSWORD` and `DASCH_USER_PW_PROD`.
+- All changes in the playground are lost.
+  The playground then holds the latest Alice data from this repository.
+- The playground gets a new URL with each reset.
+  Old links to its resources stop working.
+- The playground is not available while the run is in progress (about 15 minutes).
+- The playground does not reset automatically.
