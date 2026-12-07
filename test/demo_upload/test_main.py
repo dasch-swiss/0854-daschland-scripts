@@ -1,4 +1,5 @@
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -24,6 +25,13 @@ def test_erase_defaults_to_daschland(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(sys, "argv", ["demo_upload", "erase"])
     cli.main()
     assert erased == ["0854"]
+
+
+def test_derive_playground_writes_files(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    out_dir = tmp_path / "out"
+    monkeypatch.setattr(sys, "argv", ["demo_upload", "derive-playground", "--out-dir", str(out_dir)])
+    cli.main()
+    assert sorted(p.name for p in out_dir.iterdir()) == ["data_playground.xml", "playground.json"]
 
 
 def test_project_url_uses_given_shortcode(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:

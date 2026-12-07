@@ -9,14 +9,22 @@ on:
 permissions:
   contents: read
 
+# Two overlapping runs would erase and create the same project at the same time.
+concurrency:
+  group: recreate-playground-on-demo
+  cancel-in-progress: false
+
 env:
-  # Password for the users defined in the JSON with "password": null. 'create' substitutes it into
-  # these fields, and 'xmlupload' authenticates with it as playground@admin.dasch.swiss.
+  # Password for the users defined in the JSON with "password": null. 'create' sets it only on the
+  # users that it creates. An erase does not delete user accounts, so 'create' reuses an existing
+  # playground@admin.dasch.swiss and keeps its password. 'xmlupload' logs in as that user with this
+  # secret, so the account on demo must have this password.
   DSP_USER_PASSWORD: ${{ secrets.DSP_USER_PASSWORD }}
 
 jobs:
   recreate:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7

@@ -209,6 +209,11 @@ The workflow has no schedule, no change detection, and no portal-link pull reque
 
 **User accounts used:**
 - Project erase & creation: `dasch@dasch.swiss` (SystemAdmin account)
-- Data upload: `playground@admin.dasch.swiss` (project admin account, password `DSP_USER_PASSWORD`)
+- Data upload: `playground@admin.dasch.swiss` (project admin account, username `playgroundAdmin`)
+
+`create` sets `DSP_USER_PASSWORD` only on a user account that it creates.
+An erase does not delete user accounts, so `create` reuses an existing `playground@admin.dasch.swiss`.
+Thus that account on demo must have the username `playgroundAdmin` and the password `DSP_USER_PASSWORD`.
+Otherwise, the upload fails after the erase, and the playground stays empty.
 
 **Required GitHub secrets:** `DSP_USER_PASSWORD` and `DASCH_USER_PW_PROD`.
