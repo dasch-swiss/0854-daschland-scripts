@@ -188,3 +188,27 @@ Because a re-upload erases the project and assigns it a **new URL**, the workflo
 **Required GitHub secrets:** `DSP_USER_PASSWORD` and `DASCH_USER_PW_PROD`, plus the organisation-level `DASCH_BOT_APP_ID` and `DASCH_BOT_APP_PRIVATE_KEY` for the pull request in dsp-repository.
 
 **Monitoring:** view the workflow execution results in the GitHub Actions tab.
+
+#### DSP Playground on Demo
+
+The DSP Playground (`0802`, shortname `playground`) on demo holds the same data as Alice in DaSCHland.
+Users can change its data freely.
+
+**How it works:** the workflow (`.github/workflows/recreate-playground-on-demo.yml`)
+runs only when you start it by hand from the Actions tab ("Run workflow").
+It does these steps:
+
+1. It derives `playground.json` and `data_playground.xml` from the Alice files in `data/output/`
+   (`uv run python -m src.demo_upload derive-playground --out-dir <dir>`).
+   Only the shortcode, shortname, longname, description, and project admin account change.
+2. It erases `0802` from demo.
+3. It creates the project and uploads the data again.
+4. It writes the new project URL into the run summary.
+
+The workflow has no schedule, no change detection, and no portal-link pull request.
+
+**User accounts used:**
+- Project erase & creation: `dasch@dasch.swiss` (SystemAdmin account)
+- Data upload: `playground@admin.dasch.swiss` (project admin account, password `DSP_USER_PASSWORD`)
+
+**Required GitHub secrets:** `DSP_USER_PASSWORD` and `DASCH_USER_PW_PROD`.
