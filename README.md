@@ -188,3 +188,25 @@ Because a re-upload erases the project and assigns it a **new URL**, the workflo
 **Required GitHub secrets:** `DSP_USER_PASSWORD` and `DASCH_USER_PW_PROD`, plus the organisation-level `DASCH_BOT_APP_ID` and `DASCH_BOT_APP_PRIVATE_KEY` for the pull request in dsp-repository.
 
 **Monitoring:** view the workflow execution results in the GitHub Actions tab.
+
+#### DSP Playground on Demo
+
+The DSP Playground (`0802`) on the demo server holds the same data as Alice in DaSCHland.
+Everybody can change its data freely.
+When you want to bring it back to a clean state, reset it.
+
+**Reset the playground:**
+
+1. Open the [Actions tab](https://github.com/dasch-swiss/0854-daschland-scripts/actions/workflows/recreate-playground-on-demo.yml)
+   and select "Recreate Playground on Demo".
+2. Click "Run workflow" on the `main` branch.
+3. When the run is complete, open the new project URL in the run summary.
+
+**What to expect:**
+
+- All changes in the playground are lost.
+  The playground then holds the latest Alice data from this repository.
+- The playground gets a new URL with each reset.
+  Old links to its resources stop working.
+- The playground is not available while the run is in progress (about 15 minutes).
+- The playground does not reset automatically.
