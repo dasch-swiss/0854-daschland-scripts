@@ -870,6 +870,7 @@
             {
                 "name": "daschland",
                 "label": "Alice in DaSCHland",
+                "comment": "Data model for the two stories by Lewis Carroll, \"Alice's Adventures in Wonderland\" and \"Through the Looking-Glass\". The central class is Story. Each story links to its chapters, book editions, book covers and the 1915 silent film. A chapter has a number, a summary, the full English text and keywords. Each chapter also links to its audio recording, its locations and its events. Characters have names in English, German, French and Italian, a role, quotes and a Wikidata link. Events have four types: Adventure, Conflict, Social and Alternative. Locations are in the real world (with Geonames reference and geolocation) or in Wonderland. Images are John Tenniel's original illustrations or AI-generated illustrations for an alternative, DaSCH-themed story. Alternative events are private, and alternative images are visible only in a limited view.",
                 "properties": [
                     {
                         "name": "hasAuthorship",
@@ -2525,6 +2526,7 @@
             {
                 "name": "project-metadata",
                 "label": "Project Metadata",
+                "comment": "Data model for the files that document the project and its data. ProjectDocumentation contains documents such as the project description, the data model documentation and the search guide. Material contains the files that made the data: one CSV file for each class, with all its resources and their property values, and the XML file that uploaded the data to DSP. Archive contains compressed files, such as the import scripts, that cannot be kept in another form.",
                 "properties": [
                     {
                         "name": "hasFileDescription",
