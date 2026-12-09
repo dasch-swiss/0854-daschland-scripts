@@ -885,15 +885,13 @@
                             "de": "Urheber:in",
                             "en": "Authorship",
                             "fr": "Auteur/autrice",
-                            "it": "Autore",
-                            "rm": "Autur(a)"
+                            "it": "Autore"
                         },
                         "comments": {
                             "de": "Autor/in(nen) oder Urheber/in(nen) der Geschichte, als Text (z. B. 'Lewis Carroll').",
                             "en": "Author(s) or creator(s) of the story, as text (e.g. 'Lewis Carroll').",
                             "fr": "Auteur(s) ou créateur(s) de l'histoire, sous forme de texte (p. ex. « Lewis Carroll »).",
-                            "it": "Autore/i o creatore/i della storia, come testo (ad es. 'Lewis Carroll').",
-                            "rm": "Autur(s) u creatur(s) da l'istorgia, sco text (p.ex. «Lewis Carroll»)."
+                            "it": "Autore/i o creatore/i della storia, come testo (ad es. 'Lewis Carroll')."
                         },
                         "gui_element": "SimpleText"
                     },
@@ -909,15 +907,13 @@
                             "de": "Besetzung",
                             "en": "Cast",
                             "fr": "Distribution",
-                            "it": "Interpreti",
-                            "rm": "Distribuziun"
+                            "it": "Interpreti"
                         },
                         "comments": {
                             "de": "Besetzung der Aufnahme oder des Films, eine Zeile pro Rolle (z. B. 'Narrator: …', 'Alice: …').",
                             "en": "Cast of the recording or film, one line per role (e.g. 'Narrator: …', 'Alice: …').",
                             "fr": "Distribution de l'enregistrement ou du film, une ligne par rôle (p. ex. « Narrator: … », « Alice: … »).",
-                            "it": "Cast della registrazione o del film, una riga per ruolo (ad es. 'Narrator: …', 'Alice: …').",
-                            "rm": "Distribuziun da la registraziun u dal film, ina lingia per rolla (p.ex. «Narrator: …», «Alice: …»)."
+                            "it": "Cast della registrazione o del film, una riga per ruolo (ad es. 'Narrator: …', 'Alice: …')."
                         },
                         "gui_element": "Textarea"
                     },
@@ -932,15 +928,13 @@
                             "de": "Kapitel Nummer",
                             "en": "Chapter Number",
                             "fr": "Numéro de chapitre",
-                            "it": "Numero del capitolo",
-                            "rm": "Numer dal chapitel"
+                            "it": "Numero del capitolo"
                         },
                         "comments": {
                             "de": "Nummer des Kapitels innerhalb seiner Geschichte; Vorworte, Gedichte und Dramatis Personae haben keine Nummer.",
                             "en": "Number of the chapter within its story; prefaces, poems and the Dramatis Personae have no number.",
                             "fr": "Numéro du chapitre dans son histoire ; les préfaces, poèmes et Dramatis Personae n'ont pas de numéro.",
-                            "it": "Numero del capitolo all'interno della storia; prefazioni, poesie e Dramatis Personae non hanno numero.",
-                            "rm": "Numer dal chapitel en sia istorgia; prefaziuns, poesias e las Dramatis Personae n'han nagin numer."
+                            "it": "Numero del capitolo all'interno della storia; prefazioni, poesie e Dramatis Personae non hanno numero."
                         },
                         "gui_element": "SimpleText"
                     },
@@ -955,15 +949,13 @@
                             "de": "Farbe",
                             "en": "Colour",
                             "fr": "Couleur",
-                            "it": "Colore",
-                            "rm": "Colur"
+                            "it": "Colore"
                         },
                         "comments": {
                             "de": "Farbwert (z. B. für Annotationen oder Regionen); derzeit von keiner Klasse verwendet.",
                             "en": "Colour value (e.g. for annotations or regions); currently not used by any class.",
                             "fr": "Valeur de couleur (p. ex. pour des annotations ou des régions) ; actuellement utilisée par aucune classe.",
-                            "it": "Valore di colore (ad es. per annotazioni o regioni); attualmente non utilizzato da alcuna classe.",
-                            "rm": "Valur da colur (p.ex. per annotaziuns u regiuns); actualmain betg utilisada da nagina classa."
+                            "it": "Valore di colore (ad es. per annotazioni o regioni); attualmente non utilizzato da alcuna classe."
                         },
                         "gui_element": "Colorpicker"
                     },
@@ -979,15 +971,13 @@
                             "de": "Urheberrecht",
                             "en": "Copyright",
                             "fr": "Droits d'auteur",
-                            "it": "Copyright",
-                            "rm": "Dretg d'autur"
+                            "it": "Copyright"
                         },
                         "comments": {
                             "de": "Urheberrecht der Mediendatei",
                             "en": "Copyright of the media file",
                             "fr": "Copyright du fichier média",
-                            "it": "Copyright del file multimediale",
-                            "rm": "Titular(a) dals dretgs d'autur da la datoteca da media."
+                            "it": "Copyright del file multimediale"
                         },
                         "gui_element": "SimpleText"
                     },
@@ -1003,15 +993,13 @@
                             "de": "Datum",
                             "en": "Date",
                             "fr": "Date",
-                            "it": "Data",
-                            "rm": "Data"
+                            "it": "Data"
                         },
                         "comments": {
                             "de": "Datum der Erstveröffentlichung der Geschichte (z. B. 4. Juli 1865) oder Erscheinungsjahr der Ausgabe bzw. des Bucheinbands.",
                             "en": "Date of first publication of the story (e.g. 4 July 1865), or year of the edition or book cover.",
                             "fr": "Date de première publication de l'histoire (p. ex. 4 juillet 1865), ou année de l'édition ou de la couverture.",
-                            "it": "Data di prima pubblicazione della storia (ad es. 4 luglio 1865), oppure anno dell'edizione o della copertina.",
-                            "rm": "Data da l'emprima publicaziun da l'istorgia (p.ex. ils 4 da fanadur 1865), u onn da l'ediziun u da la cuverta."
+                            "it": "Data di prima pubblicazione della storia (ad es. 4 luglio 1865), oppure anno dell'edizione o della copertina."
                         },
                         "gui_element": "Date"
                     },
@@ -1027,15 +1015,13 @@
                             "de": "Beschreibung",
                             "en": "Description",
                             "fr": "Description",
-                            "it": "Descrizione",
-                            "rm": "Descripziun"
+                            "it": "Descrizione"
                         },
                         "comments": {
                             "de": "Beschreibung der Ressource (Zusammenfassung einer Geschichte oder eines Kapitels, bibliografische Beschreibung eines Einbands usw.); Ortsbeschreibungen liegen in mehreren Sprachen vor. Kann Standoff-Links zu Orten und Figuren enthalten.",
                             "en": "Description of the resource (summary of a story or chapter, bibliographic description of a cover, etc.); location descriptions are given in several languages. May contain standoff links to locations and characters.",
                             "fr": "Description de la ressource (résumé d'une histoire ou d'un chapitre, description bibliographique d'une couverture, etc.) ; les descriptions de lieux sont en plusieurs langues. Peut contenir des liens standoff vers des lieux et des personnages.",
-                            "it": "Descrizione della risorsa (riassunto di una storia o di un capitolo, descrizione bibliografica di una copertina, ecc.); le descrizioni dei luoghi sono in più lingue. Può contenere collegamenti standoff a luoghi e personaggi.",
-                            "rm": "Descripziun da la resursa (resumaziun d'ina istorgia u d'in chapitel, descripziun bibliografica d'ina cuverta etc.); las descripziuns da lieus èn en pliras linguas. Po cuntegnair colliaziuns standoff cun lieus e persunagis."
+                            "it": "Descrizione della risorsa (riassunto di una storia o di un capitolo, descrizione bibliografica di una copertina, ecc.); le descrizioni dei luoghi sono in più lingue. Può contenere collegamenti standoff a luoghi e personaggi."
                         },
                         "gui_element": "Richtext"
                     },
@@ -1051,15 +1037,13 @@
                             "de": "alternative Beschreibung",
                             "en": "Alternative Description",
                             "fr": "Description alternative",
-                            "it": "Descrizione alternativa",
-                            "rm": "Descripziun alternativa"
+                            "it": "Descrizione alternativa"
                         },
                         "comments": {
                             "de": "Alternative Beschreibung, um ein Beispiel für einen eingeschränkten Wert zu geben",
                             "en": "Alternative description, made to provide an example of restricted value",
                             "fr": "Description alternative, faite pour fournir un exemple de valeur restreinte",
-                            "it": "Descrizione alternativa, fornita per fornire un esempio di valore limitato",
-                            "rm": "Descripziun alternativa, creada sco exempel d'ina valur cun access restrenschì."
+                            "it": "Descrizione alternativa, fornita per fornire un esempio di valore limitato"
                         },
                         "gui_element": "Richtext"
                     },
@@ -1075,15 +1059,13 @@
                             "de": "Ereignistyp",
                             "en": "Event Type",
                             "fr": "Type d'événement",
-                            "it": "Tipo di evento",
-                            "rm": "Tip d'eveniment"
+                            "it": "Tipo di evento"
                         },
                         "comments": {
                             "de": "Art der Veranstaltung, anhand einer Liste festgelegt",
                             "en": "Type of the event, determined by a list",
                             "fr": "Type d'événement, déterminé par une liste",
-                            "it": "Tipo di evento, determinato da un elenco",
-                            "rm": "Tip da l'eveniment, tschernì d'ina glista."
+                            "it": "Tipo di evento, determinato da un elenco"
                         },
                         "gui_element": "List",
                         "gui_attributes": {
@@ -1101,15 +1083,13 @@
                             "de": "Dateiname",
                             "en": "File Name",
                             "fr": "Nom de fichier",
-                            "it": "Nome del file",
-                            "rm": "Num da la datoteca"
+                            "it": "Nome del file"
                         },
                         "comments": {
                             "de": "Name der Originaldatei",
                             "en": "Name of the original file",
                             "fr": "Nom du fichier original",
-                            "it": "Nome del file originale",
-                            "rm": "Num da la datoteca originala."
+                            "it": "Nome del file originale"
                         },
                         "gui_element": "SimpleText"
                     },
@@ -1124,15 +1104,13 @@
                             "de": "Text (Englisch)",
                             "en": "Text (English)",
                             "fr": "Texte (Anglais)",
-                            "it": "Testo (Inglese)",
-                            "rm": "Text (englais)"
+                            "it": "Testo (Inglese)"
                         },
                         "comments": {
                             "de": "Text in englischer Sprache",
                             "en": "Text in english",
                             "fr": "Texte en anglais",
-                            "it": "Testo in inglese",
-                            "rm": "Text cumplet dal chapitel en englais."
+                            "it": "Testo in inglese"
                         },
                         "gui_element": "Richtext"
                     },
@@ -1147,15 +1125,13 @@
                             "de": "Geoname",
                             "en": "Geoname",
                             "fr": "Geoname",
-                            "it": "Geoname",
-                            "rm": "Geoname"
+                            "it": "Geoname"
                         },
                         "comments": {
                             "de": "Link zum Ort auf der Geonames-Website",
                             "en": "Link to the place on geonames website",
                             "fr": "Lien vers le lieu sur le site de geonames",
-                            "it": "Link al luogo sul sito web geonames",
-                            "rm": "Colliaziun cun il lieu sin la pagina d'internet Geonames."
+                            "it": "Link al luogo sul sito web geonames"
                         },
                         "gui_element": "Geonames"
                     },
