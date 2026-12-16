@@ -15,5 +15,7 @@ repos:
       - id: check-symlinks
       - id: destroyed-symlinks
       - id: mixed-line-ending
+      # The 'large-files' job in .github/workflows/automated-tests.yml runs this hook with a copy of
+      # the rev above and of --maxkb. If you change one of these values, change it there as well.
       - id: check-added-large-files
         args: [--maxkb=5120]
