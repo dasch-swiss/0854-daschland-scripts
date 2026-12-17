@@ -63,7 +63,19 @@ jobs:
         with:
           fetch-depth: 0  # need the PR base ref to diff against
           filter: blob:none  # ...but skip downloading existing blob content to get it
+      - name: Install uv
+        uses: astral-sh/setup-uv@v9.0.0
+      # Mirrors the check-added-large-files hook in .pre-commit-config.yaml.
+      # The pre-commit-hooks version and --maxkb are copies of the values there.
+      # If you change one of these values, change it in .pre-commit-config.yaml as well.
+      # The hook only checks staged files, and CI stages nothing. Thus pass the files that the PR adds,
+      # and use --enforce-all. The script skips files tracked by Git LFS.
+      # 'shell: bash' adds pipefail, so the step fails if 'git diff' fails.
       - name: Check for large files added outside Git LFS
-        uses: pre-commit/action@v3.0.1
-        with:
-          extra_args: check-added-large-files
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        shell: bash
+        run: >-
+          git diff --name-only -z --diff-filter=A "origin/$BASE_REF...HEAD"
+          | xargs -0 --no-run-if-empty
+          uvx --from pre-commit-hooks==5.0.0 check-added-large-files --enforce-all --maxkb=5120
