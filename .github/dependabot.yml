@@ -42,7 +42,7 @@ updates:
       interval: "semiannually"
     # GitHub Actions supports only "default-days", no SemVer-specific cooldown.
     cooldown:
-      default-days: 7
+      default-days: 30
     groups:
       all-actions:
         patterns:
