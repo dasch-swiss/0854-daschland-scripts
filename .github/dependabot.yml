@@ -14,10 +14,7 @@ updates:
     # Cooldown: Dependabot skips a release until it is N days old.
     # Cooldown applies to version updates only (no known vulnerability).
     cooldown:
-      default-days: 7
-      semver-major-days: 14
-      semver-minor-days: 7
-      semver-patch-days: 7
+      default-days: 30
     # Limit applies to version updates only. At most one open version PR.
     open-pull-requests-limit: 1
 
