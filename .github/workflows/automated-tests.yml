@@ -21,7 +21,7 @@ jobs:
         with:
           tool: just
       - name: Install uv
-        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
         with:
           enable-cache: true
       # '--locked' fails the job if uv.lock does not match pyproject.toml, instead of re-locking.
@@ -50,7 +50,7 @@ jobs:
         with:
           tool: just
       - name: Install uv
-        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
         with:
           enable-cache: true
       # Upgrade only dsp-tools. All other packages keep their uv.lock versions,
@@ -72,7 +72,7 @@ jobs:
           fetch-depth: 0  # need the PR base ref to diff against
           filter: blob:none  # ...but skip downloading existing blob content to get it
       - name: Install uv
-        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
       # Mirrors the check-added-large-files hook in .pre-commit-config.yaml.
       # The pre-commit-hooks version and --maxkb are copies of the values there.
       # If you change one of these values, change it in .pre-commit-config.yaml as well.
