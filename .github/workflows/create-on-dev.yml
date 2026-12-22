@@ -4,26 +4,27 @@ name: Create Alice on DEV server
 on:
   workflow_dispatch:
 
-env:
-  DSP_USER_PASSWORD: ${{ secrets.DSP_USER_PASSWORD }}
+permissions:
+  contents: read
 
 jobs:
   create:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          lfs: 'true'  # take care not to exceed the monthly quota 
+          lfs: 'true'  # take care not to exceed the monthly quota
           # https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-git-large-file-storage
       - name: Install uv
-        uses: astral-sh/setup-uv@v9.0.0
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
         with:
           enable-cache: true
-      - name: Install Python & dependencies (allow upgrade, in order to get most up-to-date DSP-TOOLS)
-        run: uv sync --all-extras --upgrade
-      - name: Upgrade DSP-TOOLS
-        run: uv add --upgrade dsp-tools
+      # Upgrade only dsp-tools. All other packages keep their uv.lock versions,
+      # unless the newest dsp-tools requires newer ones.
+      # Do not use '--upgrade': it upgrades all packages.
+      - name: Install Python & dependencies (newest DSP-TOOLS)
+        run: uv sync --all-extras --upgrade-package dsp-tools
       - name: Create project
         id: create
         run: |
@@ -44,6 +45,8 @@ jobs:
           fi
         env:
           PW: ${{ secrets.DASCH_USER_PW_PROD }}
+          # 'create' sets this password on the new users that the JSON defines with "password": null.
+          DSP_USER_PASSWORD: ${{ secrets.DSP_USER_PASSWORD }}
       - name: Upload data
         if: steps.create.outputs.skip_upload != 'true'
         run: |
@@ -53,3 +56,5 @@ jobs:
           -u daschland@admin.dasch.swiss \
           -p "$DSP_USER_PASSWORD" \
           data/output/data_daschland.xml
+        env:
+          DSP_USER_PASSWORD: ${{ secrets.DSP_USER_PASSWORD }}

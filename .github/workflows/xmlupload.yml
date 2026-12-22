@@ -6,6 +6,10 @@ on:
     types: [opened, synchronize]
   schedule:
     - cron: "0 0 * * *"
+
+permissions:
+  contents: read
+
 env:
   # Default password for the users of the JSON project on the local stack only.
   # Not a secret: Dependabot-triggered runs do not get Actions secrets.
@@ -16,18 +20,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           lfs: false # take care not to exceed the monthly quota
           # https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-git-large-file-storage
       - name: Install uv
-        uses: astral-sh/setup-uv@v9.0.0
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
         with:
           enable-cache: true
-      - name: Install Python dependencies (uv will install python automatically, if no appropriate version is installed)
-        run: uv sync --all-extras --dev
-      - name: Upgrade DSP-TOOLS
-        run: uv add --upgrade dsp-tools
+      # Upgrade only dsp-tools. All other packages keep their uv.lock versions,
+      # unless the newest dsp-tools requires newer ones.
+      - name: Install Python dependencies (newest DSP-TOOLS)
+        run: uv sync --all-extras --dev --upgrade-package dsp-tools
       - name: Copy dummy MP4 to correct location
         run: |
           rm data/multimedia/video/VID_AliceInWonderland_1915.mp4  # remove the pointer file (small text file)
@@ -41,7 +45,7 @@ jobs:
       - name: Xmlupload
         run: uv run dsp-tools xmlupload --suppress-update-prompt -u daschland@admin.dasch.swiss -p "$DSP_USER_PASSWORD" data/output/data_daschland.xml
       - name: make logging file available
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
         with:
           name: logging.log

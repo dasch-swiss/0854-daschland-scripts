@@ -1,7 +1,7 @@
 ---
 
 # Dependabot has two independent concerns: version updates and security updates.
-# Each concern has its own block below.
+# In the uv entry, each concern has its own block.
 
 version: 2
 updates:
@@ -31,5 +31,19 @@ updates:
       # Without this group, each security update gets its own PR.
       all-security-updates:
         applies-to: security-updates
+        patterns:
+          - "*"
+
+  # The workflows pin each action by its commit hash, with the version as a comment.
+  # Dependabot updates the hash and the comment together.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "semiannually"
+    # GitHub Actions supports only "default-days", no SemVer-specific cooldown.
+    cooldown:
+      default-days: 30
+    groups:
+      all-actions:
         patterns:
           - "*"

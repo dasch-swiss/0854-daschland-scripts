@@ -13,12 +13,7 @@ on:
         default: false
 
 permissions:
-  contents: write  # needed to push the 'demo-uploaded-*' marker tags
-
-env:
-  # Password for the users defined in the JSON with "password": null. 'create' substitutes it into
-  # these fields, and 'xmlupload' authenticates with it as daschland@admin.dasch.swiss.
-  DSP_USER_PASSWORD: ${{ secrets.DSP_USER_PASSWORD }}
+  contents: read
 
 jobs:
   detect-changes:
@@ -27,7 +22,7 @@ jobs:
       changed: ${{ steps.diff.outputs.changed }}
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0  # need full history + tags to diff against the last upload
           filter: blob:none  # skip downloading blob content; only 2 files' content is ever read
@@ -57,17 +52,18 @@ jobs:
     needs: detect-changes
     if: needs.detect-changes.outputs.changed == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # needed to push the 'demo-uploaded-*' marker tags
     steps:
       # contents+pull-requests WRITE on dsp-repository ONLY, minted per run, so a leak of this token
       # cannot touch any other repo. Minted before anything else, so a misconfigured app fails the
       # run while the project on demo is still intact, rather than after it was erased and re-uploaded.
       # A token lives one hour and a full run takes ~15 minutes, so it is still valid when used below.
-      # SHA-pinned (v3 == bcd2ba4) since this action handles private-key material.
       # The secret holds the numeric App ID, not the Client ID. 'client-id' accepts both,
       # because GitHub accepts either ID as the issuer of the app's JWT.
       - name: Mint DaSCH Bot App token (write — dsp-repository only)
         id: app-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1  # v3
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1  # v3.2.0
         with:
           client-id: ${{ secrets.DASCH_BOT_APP_ID }}
           private-key: ${{ secrets.DASCH_BOT_APP_PRIVATE_KEY }}
@@ -76,7 +72,7 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           lfs: 'true'  # take care not to exceed the monthly quota
           # https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-git-large-file-storage
@@ -88,13 +84,14 @@ jobs:
           # blobless clone those blobs are not local, so the scan fails. The filter stays on the
           # 'detect-changes' job, which uses no LFS and is where the full-history diff happens.
       - name: Install uv
-        uses: astral-sh/setup-uv@v9.0.0
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
         with:
           enable-cache: true
-      - name: Install Python & dependencies (allow upgrade, in order to get most up-to-date DSP-TOOLS)
-        run: uv sync --all-extras --upgrade
-      - name: Upgrade DSP-TOOLS
-        run: uv add --upgrade dsp-tools
+      # Upgrade only dsp-tools. All other packages keep their uv.lock versions,
+      # unless the newest dsp-tools requires newer ones.
+      # Do not use '--upgrade': it upgrades all packages.
+      - name: Install Python & dependencies (newest DSP-TOOLS)
+        run: uv sync --all-extras --upgrade-package dsp-tools
       - name: Erase the existing project from demo
         run: uv run python -m src.demo_upload erase
         env:
@@ -109,6 +106,8 @@ jobs:
           data/output/daschland.json
         env:
           PW: ${{ secrets.DASCH_USER_PW_PROD }}
+          # 'create' sets this password on the new users that the JSON defines with "password": null.
+          DSP_USER_PASSWORD: ${{ secrets.DSP_USER_PASSWORD }}
       - name: Upload data
         run: |
           uv run dsp-tools xmlupload \
@@ -117,13 +116,15 @@ jobs:
           -u daschland@admin.dasch.swiss \
           -p "$DSP_USER_PASSWORD" \
           data/output/data_daschland.xml
+        env:
+          DSP_USER_PASSWORD: ${{ secrets.DSP_USER_PASSWORD }}
       - name: Determine the new project URL
         id: project_url
         run: |
           url="$(uv run -q python -m src.demo_upload project-url)"
           echo "url=$url" >> "$GITHUB_OUTPUT"
       - name: Checkout dsp-repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: dasch-swiss/dsp-repository
           token: ${{ steps.app-token.outputs.token }}
@@ -142,7 +143,7 @@ jobs:
       # The commit header below needs a type from dsp-repository's allowlist and a scope, because
       # their commitlint requires both.
       - name: Open the pull request in dsp-repository
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1  # v8
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1  # v8.1.1
         with:
           path: dsp-repository
           token: ${{ steps.app-token.outputs.token }}
